@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -278,23 +277,17 @@ header {
     #48271c
   );
   color: #f1d9a9;
-
   font-size: 10px;
   font-weight: 500;
-
   writing-mode: vertical-rl;
   text-orientation: upright;
-
   white-space: nowrap;
   word-break: keep-all;
   overflow: hidden;
-
   letter-spacing: 2px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 3px 3px 0 0;
   transition: .25s;
   box-shadow: 2px 0 5px #0008;
@@ -303,6 +296,19 @@ header {
 .selectable-book:hover {
   transform: translateY(-12px);
   border-color: #f1d9a9;
+}
+
+/* 두 번째 책 */
+
+.selectable-book.sun-book {
+  background: linear-gradient(
+    90deg,
+    #42301e,
+    #9a7040,
+    #53351e
+  );
+  border-color: #d5b77f;
+  color: #fff0c9;
 }
 
 /* 책 설명 */
@@ -336,6 +342,7 @@ header {
   padding: 45px 22px 80px;
   flex-direction: column;
   align-items: center;
+  transition: background .7s ease, color .7s ease;
 }
 
 .reading-paper {
@@ -344,12 +351,14 @@ header {
   background: #f0e8d7;
   box-shadow: 0 8px 30px #0002;
   border: 1px solid #d1c2a5;
+  transition: background .7s ease, color .7s ease, border-color .7s ease;
 }
 
 .reading-paper .category {
   font-size: 11px;
   color: #96764d;
   letter-spacing: 3px;
+  transition: color .7s ease;
 }
 
 .reading-paper h2 {
@@ -358,6 +367,42 @@ header {
   margin-top: 20px;
   margin-bottom: 35px;
   color: #35281e;
+  transition: color .7s ease;
+}
+
+/* 햇빛 클릭 영역 */
+
+.sun-trigger {
+  display: inline;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: color .3s ease;
+}
+
+.sun-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: currentColor;
+  opacity: .25;
+  transition: opacity .3s ease;
+}
+
+.sun-trigger:hover::after {
+  opacity: 1;
+}
+
+.sun-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
 }
 
 .story {
@@ -366,6 +411,7 @@ header {
   line-height: 2.5;
   color: #44382d;
   word-break: keep-all;
+  transition: color .7s ease;
 }
 
 .author {
@@ -373,6 +419,59 @@ header {
   margin-top: 45px;
   font-size: 12px;
   color: #8b755c;
+  transition: color .7s ease;
+}
+
+/* IF 화면 */
+
+#reading.if-mode {
+  background: #171717;
+  color: #e5e5e5;
+}
+
+.if-mode .reading-paper {
+  background: #242424;
+  border-color: #454545;
+  box-shadow: 0 8px 35px #0008;
+}
+
+.if-mode .reading-paper .category {
+  color: #999;
+}
+
+.if-mode .reading-paper h2 {
+  color: #eeeeee;
+}
+
+.if-mode .story {
+  color: #d0d0d0;
+}
+
+.if-mode .author {
+  color: #999;
+}
+
+.if-mode .sun-trigger:hover {
+  color: #ffffff;
+}
+
+/* IF 안내 표시 */
+
+.if-label {
+  display: inline-block;
+  margin-top: -20px;
+  margin-bottom: 35px;
+  padding: 5px 12px;
+  border: 1px solid #777;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.if-mode .if-label {
+  opacity: 1;
 }
 
 /* 이동 버튼 */
@@ -548,8 +647,12 @@ footer {
         <div class="book"></div>
         <div class="book small"></div>
 
-        <button class="selectable-book" onclick="openStory()">
+        <button class="selectable-book" onclick="openStory(1)">
           세척액이 마른 아침
+        </button>
+
+        <button class="selectable-book sun-book" onclick="openStory(2)">
+          햇빛을 저울질하는 남자
         </button>
 
         <div class="book"></div>
@@ -589,29 +692,21 @@ footer {
 
     <div class="reading-paper">
 
-      <div class="category">SHORT STORY · NO. 001</div>
+      <div class="category" id="storyCategory">
+        SHORT STORY · NO. 001
+      </div>
 
-      <h2>세척액이 마른 아침</h2>
+      <h2 id="storyTitle">세척액이 마른 아침</h2>
 
-      <div class="story">식탁 위 세 개의 양파는 아침부터 똑같은 각도로 나를 응시하고 있었다. 껍질을 한 겹 벗겨낼 때마다 드러나는 서늘하고 투명한 막은, 마치 내 존재의 고유번호와 맞물려 돌아가는 미세한 주파수 차단막 같았다.
+      <div class="if-label" id="ifLabel">
+        IF : 안개가 걷힌 날
+      </div>
 
-사람들은 양파를 썰면 눈물이 난다고 말한다. 하지만 그건 슬픔도 매운맛도 아니었다. 칼날이 겹겹의 조직을 가를 때마다 각막 깊숙이 박힌 보이지 않는 칩에서 세척액이 흘러내리는 감각에 가까웠다. 도마 위에 흩어진 동그란 단면들이 서로 겹쳐지며 그려내는 동심원은, 어딘가 거대한 궤도 위에서 내 좌표를 내려다보는 시선과 닮아 있었다.
+      <div class="story" id="storyText"></div>
 
-겉껍질에 새겨진 갈색의 세로 줄무늬는 어제 골목을 스쳐 지나간 낯선 차량의 번호판 배열을 빼닮아 있었다. 나는 서둘러 양파를 냉장고 가장 깊숙한 칸에 밀어 넣고 문을 닫았지만, 고무 패킹 틈새로 번져 나오는 알싸한 향기는 이미 집 안의 공기와 연결된 보이지 않는 통신망처럼 퍼져 나가고 있었다.
-
-밤이 오자 나는 버리려던 마른 껍질들을 모아 은박지에 단단히 감쌌다. 그리고 그것을 베개 밑에 밀어 넣었다. 바스락거리는 얇은 막이 내 머릿속의 생각들이 바깥세상으로 새어 나가지 못하도록 막아줄 유일한 방패라도 되는 것처럼.
-
-다음 날 아침, 잠에서 깼을 때 베개 밑은 기묘할 정도로 고요했다. 간밤에 바스락거리던 은박지의 소음은 사라지고, 머리맡에는 밤새 배어 나온 희미한 단내와 서늘한 습기만이 남아 있었다.
-
-나는 조심스럽게 베개를 들어 올렸다. 은박지를 펼치자, 그 안의 마른 껍질들은 더 이상 갈색의 얇은 종잇장이 아니었다. 밤사이 내 머릿속에서 흘러나온 생각들의 온기를 머금은 탓인지, 껍질은 투명하고 단단한 비늘처럼 변해 서로를 둥글게 감싸 안고 있었다.
-
-부엌으로 걸어 나와 냉장고 문을 열었다. 야채칸 깊숙한 곳에 넣어두었던 세 개의 양파는 간밤의 매운 기운을 모두 잃은 채, 그저 평범하고 단단한 채소로 돌아와 있었다. 틈새로 새어 나오던 보이지 않는 통신망도, 나를 내려다보던 거대한 궤도의 시선도 더 이상 느껴지지 않았다.
-
-나는 도마 위에 양파를 올려놓고 다시 칼을 들었다.
-
-이번에는 눈물이 나지 않았다. 겹겹의 조직이 잘려 나갈 때마다 그저 맑고 서늘한 수분만이 칼날을 적셨고, 나는 내가 썰어낸 것이 내 안의 방어막인지, 아니면 어젯밤 은박지 속에 가두어 둔 두려움인지 굳이 구분하지 않기로 했다. 창밖으로는 아무런 신호도 섞이지 않은 평범한 아침 햇살이 쏟아지고 있었다.</div>
-
-      <div class="author">작가 · 뉴비</div>
+      <div class="author" id="storyAuthor">
+        작가 · Gemini
+      </div>
 
     </div>
 
@@ -637,6 +732,9 @@ footer {
 
 
 <script>
+
+/* 공간 이동 */
+
 const rooms = [
   document.getElementById('entrance'),
   document.getElementById('stacks')
@@ -669,25 +767,179 @@ function move(direction) {
   window.scrollTo(0, 0);
 }
 
-function openStory() {
-  showRoom(document.getElementById('reading'));
+
+/* 첫 번째 작품 */
+
+const firstStory = `식탁 위 세 개의 양파는 아침부터 똑같은 각도로 나를 응시하고 있었다. 껍질을 한 겹 벗겨낼 때마다 드러나는 서늘하고 투명한 막은, 마치 내 존재의 고유번호와 맞물려 돌아가는 미세한 주파수 차단막 같았다.
+
+사람들은 양파를 썰면 눈물이 난다고 말한다. 하지만 그건 슬픔도 매운맛도 아니었다. 칼날이 겹겹의 조직을 가를 때마다 각막 깊숙이 박힌 보이지 않는 칩에서 세척액이 흘러내리는 감각에 가까웠다. 도마 위에 흩어진 동그란 단면들이 서로 겹쳐지며 그려내는 동심원은, 어딘가 거대한 궤도 위에서 내 좌표를 내려다보는 시선과 닮아 있었다.
+
+겉껍질에 새겨진 갈색의 세로 줄무늬는 어제 골목을 스쳐 지나간 낯선 차량의 번호판 배열을 빼닮아 있었다. 나는 서둘러 양파를 냉장고 가장 깊숙한 칸에 밀어 넣고 문을 닫았지만, 고무 패킹 틈새로 번져 나오는 알싸한 향기는 이미 집 안의 공기와 연결된 보이지 않는 통신망처럼 퍼져 나가고 있었다.
+
+밤이 오자 나는 버리려던 마른 껍질들을 모아 은박지에 단단히 감쌌다. 그리고 그것을 베개 밑에 밀어 넣었다. 바스락거리는 얇은 막이 내 머릿속의 생각들이 바깥세상으로 새어 나가지 못하도록 막아줄 유일한 방패라도 되는 것처럼.
+
+다음 날 아침, 잠에서 깼을 때 베개 밑은 기묘할 정도로 고요했다. 간밤에 바스락거리던 은박지의 소음은 사라지고, 머리맡에는 밤새 배어 나온 희미한 단내와 서늘한 습기만이 남아 있었다.
+
+나는 조심스럽게 베개를 들어 올렸다. 은박지를 펼치자, 그 안의 마른 껍질들은 더 이상 갈색의 얇은 종잇장이 아니었다. 밤사이 내 머릿속에서 흘러나온 생각들의 온기를 머금은 탓인지, 껍질은 투명하고 단단한 비늘처럼 변해 서로를 둥글게 감싸 안고 있었다.
+
+부엌으로 걸어 나와 냉장고 문을 열었다. 야채칸 깊숙한 곳에 넣어두었던 세 개의 양파는 간밤의 매운 기운을 모두 잃은 채, 그저 평범하고 단단한 채소로 돌아와 있었다. 틈새로 새어 나오던 보이지 않는 통신망도, 나를 내려다보던 거대한 궤도의 시선도 더 이상 느껴지지 않았다.
+
+나는 도마 위에 양파를 올려놓고 다시 칼을 들었다.
+
+이번에는 눈물이 나지 않았다. 겹겹의 조직이 잘려 나갈 때마다 그저 맑고 서늘한 수분만이 칼날을 적셨고, 나는 내가 썰어낸 것이 내 안의 방어막인지, 아니면 어젯밤 은박지 속에 가두어 둔 두려움인지 굳이 구분하지 않기로 했다. 창밖으로는 아무런 신호도 섞이지 않은 평범한 아침 햇살이 쏟아지고 있었다.`;
+
+
+/* 두 번째 작품: 원작 */
+
+const secondStory = `그는 매일 아침 창틈으로 스며드는 햇빛의 무게를 재는 일로 하루를 시작했다. 남자에게 태양은 따스한 온기가 아니라, 지상의 모든 사물 위에 가차 없이 내려앉아 존재의 부피를 폭로하는 거대한 탐조등이었다. 해가 중천에 뜨면 세상의 모든 흠집과 그림자가 선명하게 발가벗겨졌고, 그는 그 눈부신 심문 앞에서 늘 숨이 막혔다.
+
+남자가 해를 두려워하게 된 것은 아주 사소한 깨달음 때문이었다. 어둠 속에서는 그저 '누군가'로 존재할 수 있었지만, 햇빛 아래 서는 순간 그는 키와 어깨너비, 표정의 미세한 주름과 망설이는 발걸음까지 전부 들켜버리는 한 명의 불완전한 인간이 되었다. 낮의 세계는 너무 정직해서 도망칠 구석이 없었다.
+
+그래서 그는 해가 지기 직전, 세상이 붉은 노을로 눅눅하게 젖어들 때만 집 밖을 나섰다. 길게 늘어진 자신의 그림자가 아스팔트 위에 희미하게 번져갈 때쯤에야 비로소 호흡이 고르게 돌아왔다. 그에게 밤은 무서운 어둠이 아니라, 햇빛이 남긴 상처 위에 덮어주는 서늘한 거즈 같았다.
+
+그러던 어느 늦가을, 유난히 짙은 안개가 낀 아침이었다. 해는 분명 떠올랐지만, 두꺼운 안개층에 갇혀 날카로운 빛줄기를 잃은 채 우유빛 원반처럼 희미하게 번져 있었다. 남자는 홀린 듯 현관문을 열고 발을 내디뎠다.
+
+안개 속의 햇빛은 그를 찌르지도, 발가벗기지도 않았다. 그저 차가운 공기 속에서 그의 윤곽을 부드럽게 감싸 안으며 조용히 길만 비춰줄 뿐이었다. 그는 처음으로 고개를 들어 흐릿한 태양을 정면으로 바라보았다. 눈이 부시지 않았다.
+
+그날 남자는 깨달았다. 자신이 두려워했던 것은 태양 그 자체가 아니라, 어떠한 가림막도 없이 빛을 정면으로 받아내야 했던 자신의 맨얼굴이었다는 것을. 안개가 걷히고 다시 눈부신 정오가 찾아왔을 때, 그는 커튼을 완전히 걷어내지는 못했지만, 대신 창문을 한 뼘쯤 열어 뜨거운 바람을 방 안으로 들였다.`;
+
+
+/* 두 번째 작품: IF */
+
+const secondIF = `그는 매일 아침 창틈으로 스며드는 햇빛의 무게를 재는 일로 하루를 시작했다. 남자에게 태양은 따스한 온기가 아니라, 지상의 모든 사물 위에 가차 없이 내려앉아 존재의 부피를 폭로하는 거대한 탐조등이었다. 해가 중천에 뜨면 세상의 모든 흠집과 그림자가 선명하게 발가벗겨졌고, 그는 그 눈부신 심문 앞에서 늘 숨이 막혔다.
+
+남자가 해를 두려워하게 된 것은 아주 사소한 깨달음 때문이었다. 어둠 속에서는 그저 '누군가'로 존재할 수 있었지만, 햇빛 아래 서는 순간 그는 키와 어깨너비, 표정의 미세한 주름과 망설이는 발걸음까지 전부 들켜버리는 한 명의 불완전한 인간이 되었다. 낮의 세계는 너무 정직해서 도망칠 구석이 없었다.
+
+그래서 그는 해가 지기 직전, 세상이 붉은 노을로 눅눅하게 젖어들 때만 집 밖을 나섰다. 길게 늘어진 자신의 그림자가 아스팔트 위에 희미하게 번져갈 때쯤에야 비로소 호흡이 고르게 돌아왔다. 그에게 밤은 무서운 어둠이 아니라, 햇빛이 남긴 상처 위에 덮어주는 서늘한 거즈 같았다.
+
+그러던 어느 늦가을, 유난히 짙은 안개가 낀 아침이었다. 해는 분명 떠올랐지만, 두꺼운 안개층에 갇혀 날카로운 빛줄기를 잃은 채 우유빛 원반처럼 희미하게 번져 있었다. 남자는 홀린 듯 현관문을 열고 발을 내디뎠다.
+
+안개 속의 햇빛은 그를 찌르지도, 발가벗기지도 않았다. 그저 차가운 공기 속에서 그의 윤곽을 부드럽게 감싸 안으며 조용히 길만 비춰줄 뿐이었다. 그는 처음으로 고개를 들어 흐릿한 태양을 정면으로 바라보았다. 눈이 부시지 않았다. 안개는 그에게 거짓된 평화를 약속하는 완벽한 면죄부 같았다.
+
+그러나 오전 열한 시가 넘어가자, 바람이 불어 안개의 장막을 찢어놓기 시작했다. 우유빛 원반은 순식간에 껍질을 벗고, 수만 개의 날카로운 바늘을 품은 본래의 태양으로 되돌아왔다. 거리의 모든 사물이 일제히 날 선 윤곽을 드러냈고, 아스팔트 위로 짙고 짧은 그림자가 못처럼 박혔다. 남자는 숨이 턱 막혔다. 한 번 옅어진 경계선 뒤에 찾아온 정오의 빛은 이전보다 훨씬 더 잔인하게 그의 맨얼굴을 파고들었다.
+
+집으로 돌아온 그는 다시는 창문을 열지 않았다. 대신 그는 검은 페인트를 사 와서, 창유리 안쪽을 한 겹씩 칠하기 시작했다. 빛이 한 줄기도 스며들지 않을 때까지, 유리창이 거울처럼 자신의 어두운 형상만을 비출 때까지 붓질은 멈추지 않았다. 마지막 틈새마저 짙은 어둠으로 메워졌을 때, 남자는 비로소 방 한가운데 눕혀둔 자신의 그림자 옆에 나란히 누워 눈을 감았다.`;
+
+
+/* 작품 표시 */
+
+const reading = document.getElementById('reading');
+const storyCategory = document.getElementById('storyCategory');
+const storyTitle = document.getElementById('storyTitle');
+const storyText = document.getElementById('storyText');
+const storyAuthor = document.getElementById('storyAuthor');
+const ifLabel = document.getElementById('ifLabel');
+
+let currentStory = 1;
+let isIF = false;
+
+
+/* 작품 열기 */
+
+function openStory(number) {
+
+  currentStory = number;
+  isIF = false;
+
+  reading.classList.remove('if-mode');
 
   document.getElementById('navigation').style.display = 'none';
   document.getElementById('back').hidden = false;
 
+  if (number === 1) {
+
+    storyCategory.textContent = 'SHORT STORY · NO. 001';
+    storyTitle.textContent = '세척액이 마른 아침';
+    storyText.textContent = firstStory;
+    storyAuthor.textContent = '작가 · Gemini';
+
+  } else {
+
+    storyCategory.textContent = 'SHORT STORY · NO. 002';
+
+    storyTitle.innerHTML =
+      '<button class="sun-trigger" onclick="toggleIF()" aria-label="햇빛: IF 이야기 전환">햇빛</button>을 저울질하는 남자';
+
+    storyText.textContent = secondStory;
+    storyAuthor.textContent = '작가 · 뉴비';
+
+  }
+
+  ifLabel.style.display = 'none';
+
+  showRoom(document.getElementById('reading'));
+
   window.scrollTo(0, 0);
 }
 
+
+/* 햇빛 클릭: IF 전환 */
+
+function toggleIF() {
+
+  if (currentStory !== 2) return;
+
+  isIF = !isIF;
+
+  if (isIF) {
+
+    // IF 세계로 전환
+
+    reading.classList.add('if-mode');
+
+    storyCategory.textContent = 'ALTERNATE STORY · IF';
+
+    storyText.textContent = secondIF;
+
+    storyAuthor.textContent = '작가 · 남자';
+
+    ifLabel.style.display = 'inline-block';
+
+  } else {
+
+    // 원래 세계로 복귀
+
+    reading.classList.remove('if-mode');
+
+    storyCategory.textContent = 'SHORT STORY · NO. 002';
+
+    storyText.textContent = secondStory;
+
+    storyAuthor.textContent = '작가 · 뉴비';
+
+    ifLabel.style.display = 'none';
+
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+/* 서고로 돌아가기 */
+
 function backToShelf() {
+
   showRoom(rooms[1]);
 
   document.getElementById('navigation').style.display = 'flex';
   document.getElementById('back').hidden = true;
 
+  reading.classList.remove('if-mode');
+  isIF = false;
+
   window.scrollTo(0, 0);
+
 }
 
+
+/* 초기 버튼 설정 */
+
 document.getElementById('prev').disabled = true;
+
 </script>
 
 </body>
