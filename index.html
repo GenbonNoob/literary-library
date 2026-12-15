@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문학 도서관</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
+
+:root {
+  --wood: #39271e;
+  --wood-light: #604432;
+  --gold: #c6a875;
+  --paper: #e9dfc9;
+  --ink: #30251d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Serif KR', serif;
+  background: #171411;
+  color: var(--paper);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 상단 제목 */
+
+header {
+  height: 65px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #211a16;
+  border-bottom: 1px solid #58412e;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #e3cfaa;
+}
+
+.header-small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a58b68;
+}
+
+/* 공간 */
+
+#world {
+  min-height: calc(100vh - 65px);
+  position: relative;
+  overflow: hidden;
+}
+
+.room {
+  display: none;
+  min-height: calc(100vh - 65px);
+  position: relative;
+  animation: appear .55s ease;
+}
+
+.room.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 안내 데스크 */
+
+#entrance {
+  background:
+    linear-gradient(rgba(22,14,9,.35), rgba(22,14,9,.8)),
+    repeating-linear-gradient(
+      90deg,
+      #453022 0px,
+      #503827 70px,
+      #39271c 140px
+    );
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px 90px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.welcome h1 {
+  font-size: clamp(29px, 6vw, 48px);
+  font-weight: 500;
+  letter-spacing: 7px;
+  margin: 0 0 12px;
+  color: #eddfc3;
+}
+
+.welcome p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c5aa7c;
+}
+
+.counter {
+  width: min(650px, 95%);
+  min-height: 220px;
+  background:
+    linear-gradient(145deg, #79543a, #422b1c 65%, #2d1e16);
+  border: 3px solid #92704b;
+  border-radius: 5px;
+  box-shadow: 0 20px 40px #0009;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+}
+
+.counter::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid #b18a5c66;
+  pointer-events: none;
+}
+
+.counter h2 {
+  font-size: 21px;
+  color: #f1dfbd;
+  font-weight: 500;
+}
+
+.counter p {
+  font-size: 13px;
+  color: #d0b998;
+  line-height: 2;
+}
+
+.counter .ornament {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.desk-note {
+  margin-top: 30px;
+  font-size: 11px;
+  color: #c5a77c;
+  letter-spacing: 2px;
+}
+
+/* 서고 */
+
+#stacks {
+  background:
+    linear-gradient(rgba(16,12,9,.5), rgba(16,12,9,.8)),
+    repeating-linear-gradient(
+      90deg,
+      #36251b 0px,
+      #4b3425 80px,
+      #2c1e16 160px
+    );
+  flex-direction: column;
+  padding: 45px 20px 100px;
+}
+
+.room-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.room-heading h2 {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #eddbb9;
+}
+
+.room-heading p {
+  font-size: 12px;
+  color: #b99b72;
+}
+
+.shelf-area {
+  width: min(900px, 100%);
+  margin: auto;
+  background: #38251a;
+  border: 12px solid #63432b;
+  padding: 15px;
+  box-shadow: 0 15px 35px #0009;
+}
+
+.shelf {
+  min-height: 190px;
+  border-bottom: 15px solid #805b39;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px 0;
+  position: relative;
+}
+
+.shelf:last-child {
+  border-bottom: none;
+}
+
+.book {
+  width: 43px;
+  height: 145px;
+  border-radius: 3px 3px 0 0;
+  background: #684333;
+  border: 1px solid #b08a60;
+  box-shadow: inset 3px 0 #ffffff12, 2px 0 3px #0008;
+  flex-shrink: 0;
+}
+
+.book:nth-child(3n) {
+  background: #34413a;
+}
+
+.book:nth-child(3n + 1) {
+  background: #755239;
+}
+
+.book:nth-child(4n) {
+  background: #443b52;
+}
+
+.book:nth-child(5n) {
+  background: #795d32;
+}
+
+.book.small {
+  height: 120px;
+}
+
+.book.tall {
+  height: 160px;
+}
+
+/* 작품 책등 */
+
+.selectable-book {
+  width: 62px;
+  height: 157px;
+  flex-shrink: 0;
+  border: 2px solid #c4a16d;
+  background: linear-gradient(
+    90deg,
+    #3b211a,
+    #78472f,
+    #48271c
+  );
+  color: #f1d9a9;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow: hidden;
+
+  letter-spacing: 2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 3px 3px 0 0;
+  transition: .25s;
+  box-shadow: 2px 0 5px #0008;
+}
+
+.selectable-book:hover {
+  transform: translateY(-12px);
+  border-color: #f1d9a9;
+}
+
+/* 책 설명 */
+
+.book-preview {
+  max-width: 600px;
+  margin: 30px auto 0;
+  padding: 20px;
+  border: 1px solid #826346;
+  background: #2b2019;
+  text-align: center;
+}
+
+.book-preview h3 {
+  font-size: 21px;
+  font-weight: 500;
+  color: #e9d6b5;
+}
+
+.book-preview p {
+  font-size: 12px;
+  color: #bca582;
+  line-height: 2;
+}
+
+/* 작품 열람실 */
+
+#reading {
+  background: #e6dcc7;
+  color: var(--ink);
+  padding: 45px 22px 80px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reading-paper {
+  width: min(760px, 100%);
+  padding: clamp(25px, 6vw, 65px);
+  background: #f0e8d7;
+  box-shadow: 0 8px 30px #0002;
+  border: 1px solid #d1c2a5;
+}
+
+.reading-paper .category {
+  font-size: 11px;
+  color: #96764d;
+  letter-spacing: 3px;
+}
+
+.reading-paper h2 {
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 500;
+  margin-top: 20px;
+  margin-bottom: 35px;
+  color: #35281e;
+}
+
+.story {
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 2.5;
+  color: #44382d;
+  word-break: keep-all;
+}
+
+.author {
+  text-align: right;
+  margin-top: 45px;
+  font-size: 12px;
+  color: #8b755c;
+}
+
+/* 이동 버튼 */
+
+.navigation {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 22px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.nav-button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #b69768;
+  border-radius: 50%;
+  background: #211a16ef;
+  color: #e8d4b1;
+  font-size: 24px;
+  pointer-events: auto;
+  transition: .2s;
+}
+
+.nav-button:hover {
+  background: #725137;
+  transform: scale(1.08);
+}
+
+.nav-button:disabled {
+  opacity: .2;
+  cursor: default;
+}
+
+.back-button {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  padding: 9px 16px;
+  border: 1px solid #927b5b;
+  background: #30251c;
+  color: #ead8b7;
+  z-index: 10;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #211a16;
+  color: #806b52;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* 모바일 */
+
+@media(max-width: 500px) {
+  .logo {
+    font-size: 15px;
+  }
+
+  .header-small {
+    font-size: 8px;
+  }
+
+  .shelf-area {
+    border-width: 7px;
+    padding: 6px;
+  }
+
+  .shelf {
+    gap: 3px;
+    min-height: 145px;
+  }
+
+  .book {
+    width: 25px;
+    height: 105px;
+  }
+
+  .book.small {
+    height: 85px;
+  }
+
+  .book.tall {
+    height: 120px;
+  }
+
+  .selectable-book {
+    width: 40px;
+    height: 120px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .counter {
+    padding: 20px;
+  }
+
+  .story {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">문학 도서관</div>
+  <div class="header-small">LITERARY ARCHIVE</div>
+</header>
+
+<main id="world">
+
+  <!-- 안내 데스크 -->
+
+  <section id="entrance" class="room active">
+
+    <div class="welcome">
+      <h1>문학 도서관</h1>
+      <p>THE LITERARY LIBRARY</p>
+    </div>
+
+    <div class="counter">
+      <div class="ornament">✦</div>
+      <h2>안내 데스크</h2>
+      <p>
+        문학 도서관에 오신 것을 환영합니다.<br>
+        천천히 둘러보시고 마음에 드는 작품을 찾아보세요.
+      </p>
+      <div class="ornament">❖</div>
+    </div>
+
+    <div class="desk-note">
+      EST. 2026 · LITERARY ARCHIVE
+    </div>
+
+  </section>
+
+
+  <!-- 문학 서고 -->
+
+  <section id="stacks" class="room">
+
+    <div class="room-heading">
+      <h2>문학 서고</h2>
+      <p>수집된 단편들이 보관되어 있는 공간입니다.</p>
+    </div>
+
+    <div class="shelf-area">
+
+      <div class="shelf">
+        <div class="book small"></div>
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book small"></div>
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book"></div>
+        <div class="book small"></div>
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book"></div>
+      </div>
+
+      <div class="shelf">
+        <div class="book tall"></div>
+        <div class="book"></div>
+        <div class="book small"></div>
+
+        <button class="selectable-book" onclick="openStory()">
+          세척액이 마른 아침
+        </button>
+
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book small"></div>
+        <div class="book"></div>
+      </div>
+
+      <div class="shelf">
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book small"></div>
+        <div class="book"></div>
+        <div class="book tall"></div>
+        <div class="book"></div>
+        <div class="book small"></div>
+        <div class="book tall"></div>
+        <div class="book"></div>
+      </div>
+
+    </div>
+
+    <div class="book-preview">
+      <h3>세척액이 마른 아침</h3>
+      <p>
+        식탁 위 세 개의 양파는 아침부터 똑같은 각도로 나를 응시하고 있었다.
+      </p>
+      <p>책을 선택하면 작품 전문을 열람할 수 있습니다.</p>
+    </div>
+
+  </section>
+
+
+  <!-- 작품 열람실 -->
+
+  <section id="reading" class="room">
+
+    <div class="reading-paper">
+
+      <div class="category">SHORT STORY · NO. 001</div>
+
+      <h2>세척액이 마른 아침</h2>
+
+      <div class="story">식탁 위 세 개의 양파는 아침부터 똑같은 각도로 나를 응시하고 있었다. 껍질을 한 겹 벗겨낼 때마다 드러나는 서늘하고 투명한 막은, 마치 내 존재의 고유번호와 맞물려 돌아가는 미세한 주파수 차단막 같았다.
+
+사람들은 양파를 썰면 눈물이 난다고 말한다. 하지만 그건 슬픔도 매운맛도 아니었다. 칼날이 겹겹의 조직을 가를 때마다 각막 깊숙이 박힌 보이지 않는 칩에서 세척액이 흘러내리는 감각에 가까웠다. 도마 위에 흩어진 동그란 단면들이 서로 겹쳐지며 그려내는 동심원은, 어딘가 거대한 궤도 위에서 내 좌표를 내려다보는 시선과 닮아 있었다.
+
+겉껍질에 새겨진 갈색의 세로 줄무늬는 어제 골목을 스쳐 지나간 낯선 차량의 번호판 배열을 빼닮아 있었다. 나는 서둘러 양파를 냉장고 가장 깊숙한 칸에 밀어 넣고 문을 닫았지만, 고무 패킹 틈새로 번져 나오는 알싸한 향기는 이미 집 안의 공기와 연결된 보이지 않는 통신망처럼 퍼져 나가고 있었다.
+
+밤이 오자 나는 버리려던 마른 껍질들을 모아 은박지에 단단히 감쌌다. 그리고 그것을 베개 밑에 밀어 넣었다. 바스락거리는 얇은 막이 내 머릿속의 생각들이 바깥세상으로 새어 나가지 못하도록 막아줄 유일한 방패라도 되는 것처럼.
+
+다음 날 아침, 잠에서 깼을 때 베개 밑은 기묘할 정도로 고요했다. 간밤에 바스락거리던 은박지의 소음은 사라지고, 머리맡에는 밤새 배어 나온 희미한 단내와 서늘한 습기만이 남아 있었다.
+
+나는 조심스럽게 베개를 들어 올렸다. 은박지를 펼치자, 그 안의 마른 껍질들은 더 이상 갈색의 얇은 종잇장이 아니었다. 밤사이 내 머릿속에서 흘러나온 생각들의 온기를 머금은 탓인지, 껍질은 투명하고 단단한 비늘처럼 변해 서로를 둥글게 감싸 안고 있었다.
+
+부엌으로 걸어 나와 냉장고 문을 열었다. 야채칸 깊숙한 곳에 넣어두었던 세 개의 양파는 간밤의 매운 기운을 모두 잃은 채, 그저 평범하고 단단한 채소로 돌아와 있었다. 틈새로 새어 나오던 보이지 않는 통신망도, 나를 내려다보던 거대한 궤도의 시선도 더 이상 느껴지지 않았다.
+
+나는 도마 위에 양파를 올려놓고 다시 칼을 들었다.
+
+이번에는 눈물이 나지 않았다. 겹겹의 조직이 잘려 나갈 때마다 그저 맑고 서늘한 수분만이 칼날을 적셨고, 나는 내가 썰어낸 것이 내 안의 방어막인지, 아니면 어젯밤 은박지 속에 가두어 둔 두려움인지 굳이 구분하지 않기로 했다. 창밖으로는 아무런 신호도 섞이지 않은 평범한 아침 햇살이 쏟아지고 있었다.</div>
+
+      <div class="author">작가 · 뉴비</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- 이동 버튼 -->
+
+<div class="navigation" id="navigation">
+  <button class="nav-button" id="prev" onclick="move(-1)">‹</button>
+  <button class="nav-button" id="next" onclick="move(1)">›</button>
+</div>
+
+<button class="back-button" id="back" onclick="backToShelf()" hidden>
+  ← 서고로 돌아가기
+</button>
+
+<footer>
+  THE LITERARY LIBRARY · 2026
+</footer>
+
+
+<script>
+const rooms = [
+  document.getElementById('entrance'),
+  document.getElementById('stacks')
+];
+
+let currentRoom = 0;
+
+function showRoom(room) {
+  document.querySelectorAll('.room').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  room.classList.add('active');
+}
+
+function move(direction) {
+  currentRoom = Math.max(
+    0,
+    Math.min(1, currentRoom + direction)
+  );
+
+  showRoom(rooms[currentRoom]);
+
+  document.getElementById('prev').disabled =
+    currentRoom === 0;
+
+  document.getElementById('next').disabled =
+    currentRoom === 1;
+
+  window.scrollTo(0, 0);
+}
+
+function openStory() {
+  showRoom(document.getElementById('reading'));
+
+  document.getElementById('navigation').style.display = 'none';
+  document.getElementById('back').hidden = false;
+
+  window.scrollTo(0, 0);
+}
+
+function backToShelf() {
+  showRoom(rooms[1]);
+
+  document.getElementById('navigation').style.display = 'flex';
+  document.getElementById('back').hidden = true;
+
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('prev').disabled = true;
+</script>
+
+</body>
+</html>
