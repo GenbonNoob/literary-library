@@ -15,9 +15,7 @@
   --gold: #c6a875;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,10 +25,7 @@ body {
   overflow-x: hidden;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
+button { font-family: inherit; cursor: pointer; }
 
 header {
   height: 65px;
@@ -69,19 +64,11 @@ header {
   animation: appear .55s ease;
 }
 
-.room.active {
-  display: flex;
-}
+.room.active { display: flex; }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* 입구 */
@@ -95,7 +82,6 @@ header {
       #503827 70px,
       #39271c 140px
     );
-
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -121,8 +107,6 @@ header {
   color: #c5aa7c;
 }
 
-/* 데스크와 책 */
-
 .counter-wrap {
   width: min(650px, 95%);
   position: relative;
@@ -132,21 +116,12 @@ header {
 .counter {
   width: 100%;
   min-height: 220px;
-
-  background: linear-gradient(
-    145deg,
-    #79543a,
-    #422b1c 65%,
-    #2d1e16
-  );
-
+  background: linear-gradient(145deg, #79543a, #422b1c 65%, #2d1e16);
   border: 3px solid #92704b;
   border-radius: 5px;
   box-shadow: 0 20px 40px #0009;
-
   padding: 28px;
   text-align: center;
-
   position: relative;
   z-index: 2;
 }
@@ -204,9 +179,7 @@ header {
   opacity: .5;
 }
 
-.guide-trigger:hover {
-  color: #fff0cf;
-}
+.guide-trigger:hover { color: #fff0cf; }
 
 .desk-note {
   margin-top: 30px;
@@ -224,65 +197,41 @@ header {
   left: 50%;
   bottom: calc(100% - 55px);
   z-index: 1;
-
   border: none;
   padding: 0;
   background: transparent;
-
   opacity: 0;
   visibility: hidden;
   cursor: pointer;
-
-  transform:
-    translateX(-50%)
-    translateY(25px)
-    rotate(-7deg)
-    rotateX(12deg)
-    scale(.9);
-
+  transform: translateX(-50%) translateY(25px) rotate(-7deg) rotateX(12deg) scale(.9);
   transform-origin: center bottom;
-
   transition:
     opacity .9s ease,
     transform .9s cubic-bezier(.2,.75,.25,1),
     visibility .9s;
-
   filter: drop-shadow(5px 7px 5px #0009);
 }
 
 .guide-book.visible {
   opacity: 1;
   visibility: visible;
-
-  transform:
-    translateX(-50%)
-    translateY(0)
-    rotate(-7deg)
-    rotateX(12deg)
-    scale(1);
+  transform: translateX(-50%) translateY(0) rotate(-7deg) rotateX(12deg) scale(1);
 }
 
 .guide-book:hover {
-  transform:
-    translateX(-50%)
-    translateY(-5px)
-    rotate(-5deg)
-    rotateX(12deg)
-    scale(1.03);
+  transform: translateX(-50%) translateY(-5px) rotate(-5deg) rotateX(12deg) scale(1.03);
 }
 
 .guide-pages {
   position: absolute;
   inset: 5px -5px -5px 5px;
   border-radius: 3px 5px 5px 3px;
-
   background: repeating-linear-gradient(
     0deg,
     #9c8b70 0px,
     #d5c7a9 2px,
     #b0a080 3px
   );
-
   border: 1px solid #77664e;
 }
 
@@ -290,26 +239,11 @@ header {
   position: absolute;
   inset: 0;
   border-radius: 4px 6px 5px 3px;
-
   background:
-    radial-gradient(
-      ellipse at 25% 20%,
-      #55483b,
-      transparent 45%
-    ),
-    linear-gradient(
-      145deg,
-      #40372e,
-      #27221d 55%,
-      #191714
-    );
-
+    radial-gradient(ellipse at 25% 20%, #55483b, transparent 45%),
+    linear-gradient(145deg, #40372e, #27221d 55%, #191714);
   border: 2px solid #75634c;
-
-  box-shadow:
-    inset 0 0 12px #000a,
-    inset 3px 2px 5px #ffffff0a;
-
+  box-shadow: inset 0 0 12px #000a, inset 3px 2px 5px #ffffff0a;
   overflow: hidden;
 }
 
@@ -329,16 +263,7 @@ header {
   width: 22px;
   height: 17px;
   background: #171411;
-
-  clip-path: polygon(
-    100% 0,
-    100% 100%,
-    75% 70%,
-    50% 100%,
-    25% 65%,
-    0 0
-  );
-
+  clip-path: polygon(100% 0, 100% 100%, 75% 70%, 50% 100%, 25% 65%, 0 0);
   opacity: .8;
 }
 
@@ -370,24 +295,10 @@ header {
   position: absolute;
   inset: 0;
   pointer-events: none;
-
   background:
-    radial-gradient(
-      ellipse at 10% 80%,
-      #b8a17a20 0 4%,
-      transparent 15%
-    ),
-    radial-gradient(
-      ellipse at 85% 30%,
-      #d0b58b16 0 3%,
-      transparent 13%
-    ),
-    linear-gradient(
-      120deg,
-      transparent 45%,
-      #0003 46%,
-      transparent 49%
-    );
+    radial-gradient(ellipse at 10% 80%, #b8a17a20 0 4%, transparent 15%),
+    radial-gradient(ellipse at 85% 30%, #d0b58b16 0 3%, transparent 13%),
+    linear-gradient(120deg, transparent 45%, #0003 46%, transparent 49%);
 }
 
 /* 서고 */
@@ -401,7 +312,6 @@ header {
       #4b3425 80px,
       #2c1e16 160px
     );
-
   flex-direction: column;
   padding: 45px 20px 100px;
 }
@@ -435,19 +345,15 @@ header {
 .shelf {
   min-height: 190px;
   border-bottom: 15px solid #805b39;
-
   display: flex;
   align-items: end;
   justify-content: center;
   gap: 7px;
-
   padding: 12px 8px 0;
   position: relative;
 }
 
-.shelf:last-child {
-  border-bottom: none;
-}
+.shelf:last-child { border-bottom: none; }
 
 .book {
   width: 43px;
@@ -459,54 +365,32 @@ header {
   flex-shrink: 0;
 }
 
-.book:nth-child(3n) {
-  background: #34413a;
-}
+.book:nth-child(3n) { background: #34413a; }
+.book:nth-child(3n + 1) { background: #755239; }
+.book:nth-child(4n) { background: #443b52; }
+.book:nth-child(5n) { background: #795d32; }
 
-.book:nth-child(3n + 1) {
-  background: #755239;
-}
-
-.book:nth-child(4n) {
-  background: #443b52;
-}
-
-.book:nth-child(5n) {
-  background: #795d32;
-}
-
-.book.small {
-  height: 120px;
-}
-
-.book.tall {
-  height: 160px;
-}
+.book.small { height: 120px; }
+.book.tall { height: 160px; }
 
 .selectable-book {
   width: 62px;
   height: 157px;
   flex-shrink: 0;
-
   border: 2px solid #c4a16d;
   background: linear-gradient(90deg, #3b211a, #78472f, #48271c);
   color: #f1d9a9;
-
   font-size: 10px;
   font-weight: 500;
-
   writing-mode: vertical-rl;
   text-orientation: upright;
   white-space: nowrap;
   word-break: keep-all;
   overflow: hidden;
-
   letter-spacing: 2px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 3px 3px 0 0;
   transition: .25s;
   box-shadow: 2px 0 5px #0008;
@@ -522,6 +406,16 @@ header {
   border-color: #d5b77f;
   color: #fff0c9;
 }
+
+/* 네 번째 작품 책 */
+
+.selectable-book.tomorrow-book {
+  background: linear-gradient(90deg, #24323a, #526875, #293b45);
+  border-color: #a8bdc5;
+  color: #e5f0ed;
+}
+
+/* 미리보기 */
 
 .book-preview {
   max-width: 600px;
@@ -552,24 +446,16 @@ header {
   padding: 45px 22px 80px;
   flex-direction: column;
   align-items: center;
-
-  transition:
-    background .7s ease,
-    color .7s ease;
+  transition: background .7s ease, color .7s ease;
 }
 
 .reading-paper {
   width: min(760px, 100%);
   padding: clamp(25px, 6vw, 65px);
-
   background: #f0e8d7;
   box-shadow: 0 8px 30px #0002;
   border: 1px solid #d1c2a5;
-
-  transition:
-    background .7s ease,
-    color .7s ease,
-    border-color .7s ease;
+  transition: background .7s ease, color .7s ease, border-color .7s ease;
 }
 
 .reading-paper .category {
@@ -608,9 +494,7 @@ header {
   opacity: .25;
 }
 
-.sun-trigger:hover::after {
-  opacity: 1;
-}
+.sun-trigger:hover::after { opacity: 1; }
 
 .sun-trigger:focus-visible {
   outline: 2px solid currentColor;
@@ -624,8 +508,6 @@ header {
   color: #44382d;
   word-break: keep-all;
 }
-
-/* 학교 안내수칙 소제목 */
 
 .story h3 {
   font-size: 1.35em;
@@ -656,21 +538,10 @@ header {
   box-shadow: 0 8px 35px #0008;
 }
 
-.if-mode .reading-paper .category {
-  color: #999;
-}
-
-.if-mode .reading-paper h2 {
-  color: #eee;
-}
-
-.if-mode .story {
-  color: #d0d0d0;
-}
-
-.if-mode .author {
-  color: #999;
-}
+.if-mode .reading-paper .category { color: #999; }
+.if-mode .reading-paper h2 { color: #eee; }
+.if-mode .story { color: #d0d0d0; }
+.if-mode .author { color: #999; }
 
 .if-label {
   display: inline-block;
@@ -685,9 +556,7 @@ header {
   transition: opacity .5s ease;
 }
 
-.if-mode .if-label {
-  opacity: 1;
-}
+.if-mode .if-label { opacity: 1; }
 
 /* 이동 버튼 */
 
@@ -696,10 +565,8 @@ header {
   bottom: 25px;
   left: 0;
   width: 100%;
-
   display: flex;
   justify-content: space-between;
-
   padding: 0 22px;
   pointer-events: none;
   z-index: 10;
@@ -708,14 +575,11 @@ header {
 .nav-button {
   width: 48px;
   height: 48px;
-
   border: 1px solid #b69768;
   border-radius: 50%;
-
   background: #211a16ef;
   color: #e8d4b1;
   font-size: 24px;
-
   pointer-events: auto;
   transition: .2s;
 }
@@ -734,10 +598,8 @@ header {
   position: fixed;
   top: 80px;
   left: 20px;
-
   padding: 9px 16px;
   border: 1px solid #927b5b;
-
   background: #30251c;
   color: #ead8b7;
   z-index: 10;
@@ -755,13 +617,8 @@ footer {
 /* 모바일 */
 
 @media(max-width: 500px) {
-  .logo {
-    font-size: 15px;
-  }
-
-  .header-small {
-    font-size: 8px;
-  }
+  .logo { font-size: 15px; }
+  .header-small { font-size: 8px; }
 
   .shelf-area {
     border-width: 7px;
@@ -778,13 +635,8 @@ footer {
     height: 105px;
   }
 
-  .book.small {
-    height: 85px;
-  }
-
-  .book.tall {
-    height: 120px;
-  }
+  .book.small { height: 85px; }
+  .book.tall { height: 120px; }
 
   .selectable-book {
     width: 40px;
@@ -793,13 +645,8 @@ footer {
     letter-spacing: 1px;
   }
 
-  .counter {
-    padding: 20px;
-  }
-
-  .story {
-    font-size: 14px;
-  }
+  .counter { padding: 20px; }
+  .story { font-size: 14px; }
 
   .guide-book {
     width: 135px;
@@ -855,10 +702,7 @@ footer {
         <div class="ornament">✦</div>
 
         <h2>
-          <button
-            class="guide-trigger"
-            onclick="showGuideBook()"
-          >안내</button>
+          <button class="guide-trigger" onclick="showGuideBook()">안내</button>
           데스크
         </h2>
 
@@ -923,10 +767,20 @@ footer {
       <div class="book"></div>
     </div>
 
+    <!-- 세 번째 책장: 내일의 여백 추가 -->
+
     <div class="shelf">
       <div class="book"></div>
       <div class="book tall"></div>
       <div class="book small"></div>
+
+      <button
+        class="selectable-book tomorrow-book"
+        onclick="openStory(4)"
+      >
+        내일의 여백
+      </button>
+
       <div class="book"></div>
       <div class="book tall"></div>
       <div class="book"></div>
@@ -1126,11 +980,25 @@ const schoolStory = `안녕하십니까. 본 ■■중학교는 여러분의 안
 
 ### 탈출을 원하시는 분들 관련 교칙.
 
-5-1. 나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마
+5-1. 나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마나가지마
 
 5-2. 1-6반을 기점으로 ■■번 복도를 꺾고 ■■■에게 ■■■ ■■■■이라고 말하세요. 출구를 안내해 드릴 것입니다.
 
 5-3. █▇▅▄▂▁`;
+
+/* 네 번째 작품: 내일의 여백 */
+
+const fourthStory = `그가 자정이 지나면 자신이 세상에서 완전히 지워진다는 사실을 알게 된 것은, 화요일 아침 병원 복도 끝에서 오래된 병리학 기록지 한 장을 건네받은 직후부터였다. 남자에게 남은 스물네 시간은 흐르는 강물이 아니라, 한 겹씩 벗겨져 바닥을 드러내는 얇은 석회판 같았다. 초침이 한 칸씩 움직일 때마다 그의 손끝과 그림자의 농도가 조금씩 옅어졌고, 평범하던 거리의 소음마저 유리벽 너머의 웅얼거림처럼 멀어져 갔다.
+
+그가 모든 일상을 멈추고 방 안으로 숨어든 것은 아주 사소한 두려움 때문이었다. 내일 아침이 되면 자신이 앉아 있던 의자도, 남긴 발자국도, 타인의 기억 속에 새겨진 이름의 획순마저 처음부터 없던 일처럼 지워진다는 사실을 깨달은 순간, 그는 살아 있는 사람이 아니라 이미 끝난 문장의 마침표가 되었다. 낮의 도시는 너무 생생하고 분주해서, 곧 사라질 사람의 미련이 발붙일 틈이 없었다.
+
+그래서 그는 해가 기울기 시작할 무렵에야 커튼을 걷고, 아무도 자신을 알지 못하는 낡은 해안선 끝의 방파제를 골라 걸었다. 파도가 바위에 부딪혀 하얀 포말로 부서졌다가 흔적도 없이 스며들 때쯤에야 비로소 그의 막혔던 호흡이 고르게 돌아왔다. 그에게 밀물이 차오르는 저녁 바다는 쓸쓸한 종착지가 아니라, 자신의 소멸을 가장 닮은 모습으로 미리 연습해 볼 수 있는 고요한 거울 같았다.
+
+그러던 자정을 한 시간 앞둔 늦가을 밤, 바닷바람이 잦아든 방파제 끝에 서 있던 순간이었다. 하늘은 구름 한 점 없이 맑았지만, 수평선 너머에서 밀려온 옅은 물안개가 가로등 불빛을 머금고 은빛 장막처럼 방파제 위를 덮었다. 남자는 주머니에서 두 손을 빼내어 차가운 밤공기 속으로 천천히 내밀었다.
+
+안개 속의 밤은 그를 재촉하지도, 사라진다는 사실을 추궁하지도 않았다. 그저 서늘한 습기 속에서 그의 윤곽을 부드럽게 감싸 안으며 마지막 한 시간의 무게를 조용히 나누어 들어줄 뿐이었다. 그는 처음으로 손목시계의 초침 소리를 듣지 않은 채 수평선 너머의 어둠을 정면으로 바라보았다. 두렵지 않았다.
+
+그날 남자는 깨달았다. 자신이 두려워했던 것은 내일 찾아올 소멸 그 자체가 아니라, 사라질 날을 세느라 오늘 마주한 바람과 파도조차 제대로 만져보지 못한 채 움츠러들었던 자신의 망설임이었다는 것을. 자정을 알리는 멀리 항구의 뱃고동 소리가 울려 퍼졌을 때, 그는 마지막 남은 한 걸음을 억지로 붙잡지 않고, 대신 젖은 방파제 난간에 손을 얹은 채 다음 파도가 밀려오는 소리를 끝까지 들었다.`;
 
 /* 학교 안내수칙 제목 서식 변환 */
 
@@ -1192,11 +1060,14 @@ function openStory(number) {
   } else if (number === 3) {
     storyCategory.textContent = 'NAPOLITAN HORROR · NO. 003';
     storyTitle.textContent = '학교 안내수칙';
-
-    /* ### 소제목을 큰 글씨와 굵은 글씨로 표시 */
     storyText.innerHTML = formatSchoolStory(schoolStory);
-
     storyAuthor.textContent = '작가 · 푸른고리문어';
+
+  } else if (number === 4) {
+    storyCategory.textContent = 'SHORT STORY · NO. 004';
+    storyTitle.textContent = '내일의 여백';
+    storyText.textContent = fourthStory;
+    storyAuthor.textContent = '작가 · 뉴비';
   }
 
   ifLabel.style.display = 'none';
